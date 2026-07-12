@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# App data / outputs (do not publish)
+data/
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# Models (large and/or non-commercial licenses - do NOT publish)
+models/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep the README images (do not ignore these)
+!banner.png
+!screenshot.png
