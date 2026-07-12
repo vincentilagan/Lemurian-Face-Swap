@@ -7,12 +7,13 @@ import os
 from pathlib import Path
 
 
-# Lemurian 2.0 lives inside the main LTX folder:
-#   LTX/                     <- LTX_ROOT (models, .runtime, Test stay here)
-#     Lemurian 2.0/          <- APP_ROOT (this app + its own data)
-#       lemurian2/config.py  <- this file
+# Standalone layout: everything lives inside the app folder.
+#   Lemurian 2.0 (this repo)/   <- APP_ROOT
+#     models/                   <- put InsightFace (+ optional LTX/Gemma) here
+#     data/                     <- uploads, face galleries, settings
+#     lemurian2/config.py       <- this file
+# You can override the models location with the LEMURIAN_MODELS_DIR env var.
 APP_ROOT = Path(__file__).resolve().parents[1]
-LTX_ROOT = APP_ROOT.parent
 
 DATA_DIR = APP_ROOT / "data"
 UPLOADS_DIR = DATA_DIR / "uploads"
@@ -21,10 +22,11 @@ INDEX_DIR = DATA_DIR / "index"
 FACES_DIR = DATA_DIR / "faces"
 TRAINING_DIR = DATA_DIR / "training"
 
-MODELS_DIR = LTX_ROOT / "models"
+MODELS_DIR = Path(os.environ.get("LEMURIAN_MODELS_DIR", APP_ROOT / "models"))
 LTX_MODELS_DIR = MODELS_DIR / "ltx"
 LTX_23_DIR = LTX_MODELS_DIR / "LTX-2.3"
 INSIGHTFACE_DIR = MODELS_DIR / "insightface"
+LTX_ROOT = Path(os.environ.get("LEMURIAN_LTX_ROOT", APP_ROOT))
 LTX_RUNTIME_DIR = LTX_ROOT / ".runtime" / "ltx" / "LTX-2"
 LTX_PYTHON = LTX_RUNTIME_DIR / ".venv" / "Scripts" / "python.exe"
 CONFIG_FILE = DATA_DIR / "lemurian2_settings.json"
